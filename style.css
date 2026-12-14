@@ -1,0 +1,476 @@
+/*CSS TRICKS, site para ajudar a ajustar os conteiners na pagina
+https://css-tricks.com/snippets/css/a-guide-to-flexbox/  */
+
+@import url('https://fonts.googleapis.com/css2?family=Tulpen+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Kdam+Thmor+Pro&family=Tulpen+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Kdam+Thmor+Pro&family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&family=Tulpen+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP&family=Kdam+Thmor+Pro&family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&family=Tulpen+One&display=swap');
+
+:root{ /*Variáveis*/
+    --cor_rodape_cabecalho: #1A0B2E; /*fundo rodapé e cabeçalho*/
+    --cor_background: #11071F; /*background principal*/
+    --cor_secundaria:#9857D3; /*Cor dos detalhes secundários e titulos*/
+    --cor_txt_padrao: aliceblue;/*Cor principal dos textos*/
+    --cor_bk_botao: #080c2cFF ;/*Cor de fundo dos botoes com hover*/
+    --cor_gradiente_interno:rgb(220, 186, 228); /*Cor do centro do gradiente*/
+    --cor_gradiente_meio:rgb(72, 38, 78);/*cor do meio do gradiente*/
+    --cor_gradiente_externo:transparent;/*cor de fora do gradiente*/
+}
+
+*{
+    margin: 0;
+    padding: 0;
+}
+html, body { /*controle de largura máxima e overflow-x no html e body para evitar barra lateral */
+    max-width: 100%;
+    overflow-x:hidden; /* esconde oque sobra no eixo horizontal*/
+    scroll-behavior:smooth;
+}
+
+/*--------------- Cabeçalho ---------------*/
+.cabecalho{
+    background: var(--cor_rodape_cabecalho);
+    padding: 1px;
+    display: flex;
+    justify-content: center;
+    gap: 900px;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000; /* mantém o menu acima de outras seções */
+}
+.nav_cabecalho{
+    display: flex;
+    font-family: "Titillium Web";
+    text-align: left;
+    font-size: 25px;
+    justify-content: space-between;
+    gap: 40px;
+    margin: 0% 5% 0% 0%;
+}
+.nome_cabecalho{
+    font-size: 60px;
+    font-family: "Kdam Thmor Pro", sans-serif;
+    text-decoration: none;
+    color: var(--cor_txt_padrao);
+    transition: color 0.3s ease; /*Efeito de suavização de movimento, este não é dentro do hover pois afeta quando o mouse sai*/
+}
+.nome_cabecalho:hover{/*Efeitos para quando passar o mouse*/
+    color: var(--cor_secundaria);
+}
+.botao_nav{
+    text-decoration: none;
+    color: var(--cor_txt_padrao);
+    transition: transform 0.3s ease, color 0.3s ease; /*Efeito de suavização de movimento, este não é dentro do hover pois afeta quando o mouse sai*/
+                                                    
+}
+.botao_nav:hover{/*Efeitos para quando passar o mouse*/
+    color: var(--cor_secundaria);
+    transform: scale(1.35); /*aumenta a escala do objeto*/
+    
+}
+
+
+
+/*--------------- Rodapé ---------------*/
+.rodape{
+    background: var(--cor_rodape_cabecalho);
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.redes_sociais_1 div{
+    text-align: center;
+    font-family: "Titillium Web";
+    font-size: 28px;
+    margin: 0% 0% 5% 0%;
+    line-height: 1.1;
+}
+.redes_icon{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+
+/*--------------- Body ---------------*/
+body{
+    box-sizing: border-box; /*Ajusta o tamanho para não ultrapassar o limite da pagina*/
+    background: var(--cor_background);
+    color:var(--cor_txt_padrao);
+
+}
+
+/*--------------- Body Index ---------------*/
+.main_index{
+   display: flex;
+   flex-direction: column;
+   padding-top: 150px;
+   padding-bottom: 150px;
+
+}
+
+
+
+.main_1{
+    margin: 0.5% 0% 3% 0%;
+    display: flex;/*Ativar o flexbox*/
+    align-items: center;
+    justify-content: center;
+    gap: 150px;
+    align-content: center;
+    padding: 0% 5% 5% 5%;
+}
+.img_main_1{
+    position: relative;
+    width: 548px;
+    height: auto;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.img_main_1 img{
+    position: relative; /* Necessário para o z-index funcionar e ficar sobre o ::before */
+    z-index: 2; /* Coloca a imagem na frente do gradiente (z-index: 1) */
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Ajusta a imagem inteira dentro da caixa sem cortar, use 'cover' se quiser preencher tudo sem sobras */
+    border-radius: 350px; 
+}
+.img_main_1::before{ /*para criar o brilho no fundo*/
+    content: ""; /* Cria o elemento decorativo (obrigatório para o ::before aparecer) */
+    position: absolute; /* Permite posicionar o brilho livremente*/
+    inset: -30%; /*Estende o elemento para fora em todos os lados */
+    z-index: 1; /* Coloca o gradiente atrás da imagem (que terá z-index maior) */
+    pointer-events: none; /* Faz o mouse "atravessar" o brilho sem bloquear cliques */
+    filter: blur(20px); /* Aplica desfoque para deixar o degradê mais suave */
+    background: radial-gradient( /* Cria um degradê circular (efeito de brilho/glow) */
+    circle at 50% 50%, /* Centraliza o círculo no meio do elemento */
+    var(--cor_gradiente_interno) 0%,   /* centro do brilho (troque as cores) */
+    var(--cor_gradiente_meio) 45%,  /* meio do degradê */
+    var(--cor_gradiente_externo) 75%  /* some totalmente nas bordas */
+  );
+}
+.txt_intro{
+    width: 829px;
+    display: flex;/*Ativar o flexbox*/
+    flex-direction: column;
+    gap: 5px;
+    line-height: 1.1
+}
+.sub_titulo_principal{
+    font-size: 48px;
+    font-family: "Kdam Thmor Pro", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+.descri_titulo{
+    color:var(--cor_secundaria);
+    margin: 0% 0% 3% 0%;
+    width: 829px;
+}
+.txt_principal{
+    font-size: 30px;
+    font-family: "Titillium Web", sans-serif;
+    font-weight: 200;
+    font-style: normal;
+    width: 600px;
+}
+.botao_contato{
+    border-radius: 20px;
+    font-weight: 400;
+    font-size: 36px;
+    border: 4px solid var(--cor_secundaria);
+    width: 364px;
+    height: 45px;
+    text-align:center ;
+    font-family: "Titillium Web", sans-serif;
+    font-style: normal;
+    text-decoration: none;
+    padding: 5px;
+    margin: 5% 0% 0% 0%;
+    transition: transform 0.3s ease, color 0.3s ease; /*Efeito de suavização de movimento, este não é dentro do hover*/
+}
+
+.botao_contato:hover{/*Efeitos para quando passar o mouse*/
+    background-color: var(--cor_bk_botao);
+    transform: scale(1.15); /*aumenta a escala do objeto*/
+}
+.botao_contato a:hover{
+    color: var(--cor_secundaria);
+    transform: scale(1.15);
+}
+.botao_contato a { 
+    color: var(--cor_txt_padrao);
+    text-decoration: none; /* Garantir que o link interno perca o sublinhado */
+    display: block; /*deixa todo o botão clicavel*/
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+
+
+
+.main_2{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 23px;
+    gap: 80px;
+    scroll-margin-top: 200px; /*evita que o cabeçalho cubra o início da seção ao rolar*/
+}
+.main_2 h1{
+    font-family: "Kdam Thmor Pro";
+    font-style: normal;
+    font-weight: 400;
+}
+.main_2_info{
+    display: flex;
+    gap: 75px;
+    padding: 0% 10%;
+    color: var(--cor_txt_padrao);
+}
+.main_2_info a{
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    text-decoration: none;
+    line-height: 1.1;
+    color: var(--cor_txt_padrao);
+    transition: transform 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;; /*Efeito de suavização de movimento, este não é dentro do hover*/
+    position: relative; /* Permite posicionar elementos filhos/efeitos em relação à div */
+}
+.main_2_info a:hover{/*Efeitos para quando passar o mouse*/
+    transform: scale(1.15); /*aumenta a escala do objeto*/
+    color: var(--cor_secundaria);
+    background: radial-gradient(circle at 50% 51.5%, /*eixo x e y da posição do gradiente*/
+    var(--cor_gradiente_interno) 0%, 
+    var(--cor_gradiente_meio) 45%, 
+    var(--cor_gradiente_externo) 70%) ; /* Cria o gradiente circular suave ao passar o mouse */
+    
+}
+.main_2_info a:hover .card_projeto { /* Aplica o blur na imagem e no título juntos */
+    filter: blur(4px); /* Desfoca tanto a foto quanto o nome do projeto */
+}
+
+.main_2_info a:hover .texto_hover_projeto { /* Exibe o texto sobre o desfoque ao passar o mouse no card */
+    opacity: 1; /* Mostra o texto no hover e volta a 0 ao tirar o mouse */
+} 
+
+.card_projeto { /* Cria o container relativo com o mesmo tamanho da imagem */
+    position: relative; /* Permite posicionar o texto sobre a imagem */
+    width: 377px; /* Mantém a largura original da imagem */
+    border-start-start-radius: 30px; /* Mantém o arredondamento superior esquerdo no container */
+    border-start-end-radius: 30px; /* Mantém o arredondamento superior direito no container */
+    transition: filter 0.3s ease;
+} 
+
+.texto_hover_projeto { /* Estiliza o texto que aparece sobre a imagem no hover */
+    position: absolute; /* Posiciona o texto livremente dentro de .card_projeto */
+    inset: 0; /* Ocupa toda a área da imagem */
+    display: flex; /* Centraliza o texto horizontalmente */
+    align-items: center; /* Centraliza o texto verticalmente */
+    justify-content: center; /* Centraliza o texto no eixo horizontal */
+    padding: 16px; 
+    font-family: "Titillium Web", sans-serif; /* Mantém a tipografia do portfólio */
+    font-size: 24px; /* Define o tamanho do texto sobreposto */
+    color: var(--cor_txt_padrao); /* Usa a cor de texto padrão */
+    background: rgba(17, 7, 31, 0.55);
+    border-radius: 30px;
+    opacity: 0; /* Mantém o texto escondido quando o mouse não está em cima */
+    transition: opacity 0.3s ease; /* Suaviza o surgimento e desaparecimento do texto */
+    pointer-events: none; /* Evita que o texto atrapalhe o clique no link */
+} 
+
+
+.main_2_info a span{
+    display: flex;
+    flex-direction: column;
+    font-family: "Titillium Web", sans-serif;
+    font-size: 48px;
+    
+}
+.img_main_2{
+    width: 377px;
+    height: 281px;
+    border-start-start-radius: 30px; /*Ajusta a borda superior esquerda*/
+    border-start-end-radius: 30px; /*Ajusta a borda superior direita*/
+}
+
+
+.main_3{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 100px 50px;
+    padding-top: 100px;
+}
+.titulo_main_3{
+    font-size: 25px;
+    display: flex;
+    justify-content: center;
+}
+.titulo_main_3 h1{
+    font-family: "Kdam Thmor Pro";
+    font-style: normal;
+    font-weight: 400;
+}
+
+.main_3_resto{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 70px;
+}
+.txt_main_3{
+    font-family: "Titillium Web", sans-serif;
+    font-size: 30px;
+    max-width: 800px;
+    text-align: justify;
+    z-index: 2;
+}
+.descri_titulo_main_3{
+    color:var(--cor_secundaria);
+    font-family: "Titillium Web", sans-serif;
+    font-size: 40px;
+}
+.img_main_3{
+    position: relative;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3% 0%;
+}
+.img_main_3 img{
+    position: relative; /* Necessário para o z-index funcionar e ficar sobre o ::before */
+    z-index: 2; /* Coloca a imagem na frente do gradiente (z-index: 1) */
+    width: 80%;
+    height: auto;
+    object-fit: contain; /* Ajusta a imagem inteira dentro da caixa sem cortar, use 'cover' se quiser preencher tudo sem sobras */
+    border-radius: 350px; 
+}
+.img_main_3::before{ /*para criar o brilho no fundo*/
+    content: ""; /* Cria o elemento decorativo (obrigatório para o ::before aparecer) */
+    position: absolute; /* Permite posicionar o brilho livremente*/
+    inset: -30%; /*Estende o elemento para fora em todos os lados */
+    z-index: 1; /* Coloca o gradiente atrás da imagem (que terá z-index maior) */
+    pointer-events: none; /* Faz o mouse "atravessar" o brilho sem bloquear cliques */
+    filter: blur(20px); /* Aplica desfoque para deixar o degradê mais suave */
+    background: radial-gradient( /* Cria um degradê circular (efeito de brilho/glow) */
+    circle at 50% 50%, /* Centraliza o círculo no meio do elemento */
+    var(--cor_gradiente_interno) 0%,   /* centro do brilho (troque as cores) */
+    var(--cor_gradiente_meio) 45%,  /* meio do degradê */
+    var(--cor_gradiente_externo) 60%  /* some totalmente nas bordas */
+  );
+}
+
+
+
+
+
+
+
+
+
+
+.redes_sociais_1{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+
+}
+.redes_sociais_1 p{
+    font-family: "Titillium Web", sans-serif;
+    font-size: 48px;
+
+}
+.redes_icon{
+    gap: 50px;
+}
+
+.bt_git{
+    display: flex;/*Ativar o flexbox*/
+    transition: transform 0.3s ease, color 0.3s ease; /*Efeito de suavização de movimento, este não é dentro do hover*/
+
+}
+.bt_git:hover{/*Efeitos para quando passar o mouse*/
+    transform: scale(1.15); /*aumenta a escala do objeto*/
+}
+.bt_git .git_hover{ /*esconde a imagem substituta desde o inicio*/
+    display: none;
+}
+.bt_git:hover .git_padrao{/*esconde a imagem principal ao passar o mouse*/
+    display: none;
+}
+.bt_git:hover .git_hover{/*manda mostrar a imagem substituta no lugar*/
+    display: block;
+}
+
+.bt_git img{
+    width: 67px;
+    height: 67px;
+    border-radius: 300px;
+}
+
+
+.bt_insta{
+    display: flex;/*Ativar o flexbox*/
+    transition: transform 0.3s ease, color 0.3s ease; /*Efeito de suavização de movimento, este não é dentro do hover*/
+}
+.bt_insta:hover{ /*Efeitos para quando passar o mouse*/
+    transform: scale(1.15); /*aumenta a escala do objeto*/
+}
+.bt_insta .insta_hover{ /*esconde a imagem substituta desde o inicio*/
+    display: none;
+}
+.bt_insta:hover .insta_padrao{/*esconde a imagem principal ao passar o mouse*/
+    display: none;
+}
+.bt_insta:hover .insta_hover{/*manda mostrar a imagem substituta no lugar*/
+    display: block;
+}
+.bt_insta img{
+    width: 67px;
+    height: 67px;
+    border-radius: 300px;
+}
+
+.bt_zap{
+    display: flex;/*Ativar o flexbox*/
+    align-items: center;
+    transition: transform 0.3s ease, color 0.3s ease; /*Efeito de suavização de movimento, este não é dentro do hover*/
+}
+.bt_zap:hover{ /*Efeitos para quando passar o mouse*/
+    transform: scale(1.15); /*aumenta a escala do objeto*/
+}
+.bt_zap .zap_hover{ /*esconde a imagem substituta desde o inicio*/
+    display: none;
+}
+.bt_zap:hover .zap_padrao{/*esconde a imagem principal ao passar o mouse*/
+    display: none;
+}
+.bt_zap:hover .zap_hover{/*manda mostrar a imagem substituta no lugar*/
+    display: block;
+}
+.bt_zap img{
+    width: 67px;
+    height: 67px;
+    border-radius: 300px;
+}
+
+
+
+
+
+
+
+
+
+
+
