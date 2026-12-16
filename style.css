@@ -18,24 +18,13 @@ https://css-tricks.com/snippets/css/a-guide-to-flexbox/  */
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
 *{
     margin: 0;
     padding: 0;
 }
 html, body { /*controle de largura máxima e overflow-x no html e body para evitar barra lateral */
     max-width: 100%;
-    overflow-x:auto; /* esconde oque sobra no eixo horizontal*/
+    overflow-x:hidden; /* esconde oque sobra no eixo horizontal*/
     scroll-behavior:smooth;
 }
 
