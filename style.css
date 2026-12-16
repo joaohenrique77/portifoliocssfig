@@ -479,6 +479,34 @@ body{
 
 /*Configuração para celular*/
 @media (max-width: 900px) {
+    .nome_cabecalho:hover,
+    .botao_nav:hover {
+    color: var(--cor_txt_padrao); /* Mantém a cor padrão do texto sem mudar no hover */
+    transform: none; /* Remove o aumento de tamanho no hover no celular */
+    }
+    .botao_contato:hover,
+    .botao_contato a:hover {
+        background-color: transparent; /* Remove a troca de cor de fundo no hover */
+        color: var(--cor_txt_padrao); /* Mantém a cor padrão do texto do botão */
+        transform: none; /* Remove o efeito de escala que aumenta o botão */
+    }
+
+    .main_2_info a:hover {
+        transform: none; /* Remove o aumento de tamanho do card no hover */
+        color: var(--cor_txt_padrao); /* Impede que o título mude de cor no hover */
+        background: none; /* Remove o fundo gradiente ativado no hover */
+    }
+
+    .bt_git:hover,
+    .bt_insta:hover,
+    .bt_zap:hover {
+        transform: none; /* Remove o aumento de tamanho dos ícones sociais no hover */
+    }
+
+    .main_2 h1 {
+        width: 100%; /* Garante que o título ocupe toda a largura disponível */
+        text-align: center; /* Centraliza o texto "PROJETOS EM PYTHON:" no celular */
+    }
     .cabecalho {
         gap: 8px;
         padding: 10px 12px;
