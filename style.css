@@ -507,6 +507,28 @@ body{
         width: 100%; /* Garante que o título ocupe toda a largura disponível */
         text-align: center; /* Centraliza o texto "PROJETOS EM PYTHON:" no celular */
     }
+    .main_2_info a:hover .card_projeto {
+    filter: none; /* Remove o desfoque aplicado ao card no hover */
+    }
+
+    .main_2_info a:hover .texto_hover_projeto {
+        opacity: 0; /* Mantém o texto sobreposto invisível no celular */
+    }
+
+    .bt_git:hover .git_padrao,
+    .bt_insta:hover .insta_padrao,
+    .bt_zap:hover .zap_padrao {
+        display: block; /* Mantém o ícone padrão visível sem esconder no hover */
+    }
+
+    .bt_git:hover .git_hover,
+    .bt_insta:hover .insta_hover,
+    .bt_zap:hover .zap_hover {
+        display: none; /* Impede que a imagem alternativa de hover apareça no celular */
+    }
+
+
+
     .cabecalho {
         gap: 8px;
         padding: 10px 12px;
