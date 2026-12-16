@@ -17,13 +17,25 @@ https://css-tricks.com/snippets/css/a-guide-to-flexbox/  */
     --cor_gradiente_externo:transparent;/*cor de fora do gradiente*/
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
 *{
     margin: 0;
     padding: 0;
 }
 html, body { /*controle de largura máxima e overflow-x no html e body para evitar barra lateral */
     max-width: 100%;
-    overflow-x:hidden; /* esconde oque sobra no eixo horizontal*/
+    overflow-x:auto; /* esconde oque sobra no eixo horizontal*/
     scroll-behavior:smooth;
 }
 
@@ -465,7 +477,145 @@ body{
 }
 
 
+/*Configuração para celular*/
+@media (max-width: 900px) {
+    .cabecalho {
+        gap: 8px;
+        padding: 10px 12px;
+        flex-direction: column;
+    }
 
+    .nome_cabecalho {
+        font-size: 36px;
+    }
+
+    .nav_cabecalho {
+        font-size: 16px;
+        gap: 16px;
+        margin: 0;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .main_index {
+        padding-top: 120px;
+        padding-bottom: 80px;
+    }
+
+    .main_1 {
+        flex-direction: column;
+        gap: 32px;
+        padding: 0 5% 8% 5%;
+        margin: 0;
+    }
+
+    .txt_intro {
+        width: 100%;
+        max-width: 100%;
+        align-items: center;
+        text-align: center;
+        gap: 12px;
+    }
+
+    .sub_titulo_principal {
+        font-size: 28px;
+    }
+
+    .descri_titulo {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .txt_principal {
+        width: 100%;
+        max-width: 100%;
+        font-size: 20px;
+        text-align: center;
+    }
+
+    .botao_contato {
+        width: 100%;
+        max-width: 280px;
+        height: auto;
+        font-size: 24px;
+        padding: 8px 12px;
+    }
+
+    .img_main_1 {
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .main_2 {
+        gap: 40px;
+        font-size: 18px;
+        scroll-margin-top: 130px;
+    }
+
+    .main_2_info {
+        flex-direction: column;
+        align-items: center;
+        gap: 70px;
+        padding: 0 5%;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .card_projeto,
+    .img_main_2 {
+        width: 100%;
+        max-width: 320px;
+        height: auto;
+        aspect-ratio: 377 / 281;
+    }
+
+    .main_2_info a span {
+        font-size: 28px;
+    }
+
+    .texto_hover_projeto {
+        font-size: 18px;
+    }
+
+    .main_3 {
+        margin: 60px 20px;
+        padding-top: 100px;
+    }
+
+    .main_3_resto {
+        flex-direction: column;
+        gap: 28px;
+    }
+
+    .img_main_3 {
+        max-width: 260px;
+    }
+
+    .txt_main_3 {
+        font-size: 20px;
+        max-width: 100%;
+        text-align: justify;
+    }
+
+    .descri_titulo_main_3 {
+        font-size: 28px;
+    }
+
+    .redes_sociais_1 p {
+        font-size: 32px;
+    }
+
+    .redes_icon {
+        gap: 28px;
+    }
+
+    .bt_git img,
+    .bt_insta img,
+    .bt_zap img {
+        width: 52px;
+        height: 52px;
+    }
+}
 
 
 
